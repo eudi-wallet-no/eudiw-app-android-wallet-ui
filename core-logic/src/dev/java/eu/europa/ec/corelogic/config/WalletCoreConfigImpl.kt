@@ -43,6 +43,7 @@ import eu.europa.ec.eudi.wallet.registration.relyingparty.WrpRegistrationPolicy
 import eu.europa.ec.eudi.wallet.transfer.openId4vp.ClientIdScheme
 import eu.europa.ec.eudi.wallet.transfer.openId4vp.Format
 import eu.europa.ec.eudi.wallet.transfer.openId4vp.TransactionDataType
+import eu.europa.ec.eudi.wallet.trust.ReaderTrustConfigBuilder
 import eu.europa.ec.eudi.wallet.trust.TrustPolicy
 import kotlinx.coroutines.runBlocking
 import kotlin.time.Duration.Companion.hours
@@ -55,7 +56,7 @@ internal class WalletCoreConfigImpl(
 
     private companion object {
         const val VCI_ISSUER_URL = "https://utsteder.eidas2sandkasse.dev/pid"
-        const val VCI_CLIENT_ID = "wallet-dev"
+        const val VCI_CLIENT_ID = "eudiw-abca"
         const val AUTHENTICATION_REQUIRED = false
     }
 
@@ -139,7 +140,7 @@ internal class WalletCoreConfigImpl(
 
                     configureIssuerTrust {
                         policy {
-                            default(TrustPolicy.Action.INFORM)
+                            default(TrustPolicy.Action.ENFORCE)
                             forContext(VerificationContext.PID, TrustPolicy.Action.ENFORCE)
                         }
                         requireSignedMetadata()
@@ -155,7 +156,7 @@ internal class WalletCoreConfigImpl(
                     configureDocumentStatusResolver {
                         configureTrust {
                             policy {
-                                default(TrustPolicy.Action.INFORM)
+                                default(TrustPolicy.Action.ENFORCE)
                             }
                         }
                     }
@@ -168,9 +169,7 @@ internal class WalletCoreConfigImpl(
                     // openid4vp-kt rejects x509_hash requests without one (MissingRequiredRegistrationCertificate).
                     configureWrpRegistrationPolicy(WrpRegistrationPolicy.Disabled)
 
-                    configureReaderTrustStore {
-                        //readerAuthPolicy(ReaderAuthPolicy.EnforceIfPresent)
-                    }
+                    configureReaderAuthentication { alwaysRequire() }
 
                     configureReaderAuthentication {
                         //enforceIfPresent()
@@ -194,7 +193,7 @@ internal class WalletCoreConfigImpl(
                 issuerUrl = VCI_ISSUER_URL,
                 config = OpenId4VciManager.Config.Builder()
                     .withClientAuthenticationType(
-                        OpenId4VciManager.ClientAuthenticationType.None(VCI_CLIENT_ID)
+                        OpenId4VciManager.ClientAuthenticationType.AttestationBased(VCI_CLIENT_ID)
                     )
                     .withAuthFlowRedirectionURI(BuildConfig.ISSUE_AUTHORIZATION_DEEPLINK)
                     .withParUsage(OpenId4VciManager.Config.ParUsage.IF_SUPPORTED)
@@ -222,7 +221,7 @@ internal class WalletCoreConfigImpl(
                 issuerUrl = VCI_ISSUER_URL,
                 config = OpenId4VciManager.Config.Builder()
                     .withClientAuthenticationType(
-                        OpenId4VciManager.ClientAuthenticationType.None(VCI_CLIENT_ID)
+                        OpenId4VciManager.ClientAuthenticationType.AttestationBased(VCI_CLIENT_ID)
                     )
                     .withAuthFlowRedirectionURI(BuildConfig.ISSUE_AUTHORIZATION_DEEPLINK)
                     .withParUsage(OpenId4VciManager.Config.ParUsage.IF_SUPPORTED)

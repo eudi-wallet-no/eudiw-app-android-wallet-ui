@@ -55,7 +55,7 @@ internal class WalletCoreConfigImpl(
 
     private companion object {
         const val VCI_ISSUER_URL = "https://utsteder.test.eidas2sandkasse.net/pid"
-        const val VCI_CLIENT_ID = "wallet-dev"
+        const val VCI_CLIENT_ID = "eudiw-abca"
         const val AUTHENTICATION_REQUIRED = false
     }
 
@@ -153,7 +153,7 @@ internal class WalletCoreConfigImpl(
                     configureDocumentStatusResolver {
                         configureTrust {
                             policy {
-                                default(TrustPolicy.Action.INFORM)
+                                default(TrustPolicy.Action.ENFORCE)
                             }
                         }
                     }
@@ -192,7 +192,7 @@ internal class WalletCoreConfigImpl(
                 issuerUrl = VCI_ISSUER_URL,
                 config = OpenId4VciManager.Config.Builder()
                     .withClientAuthenticationType(
-                        OpenId4VciManager.ClientAuthenticationType.None(VCI_CLIENT_ID)
+                        OpenId4VciManager.ClientAuthenticationType.AttestationBased(VCI_CLIENT_ID)
                     )
                     .withAuthFlowRedirectionURI(BuildConfig.ISSUE_AUTHORIZATION_DEEPLINK)
                     .withParUsage(OpenId4VciManager.Config.ParUsage.IF_SUPPORTED)
@@ -220,7 +220,7 @@ internal class WalletCoreConfigImpl(
                 issuerUrl = VCI_ISSUER_URL,
                 config = OpenId4VciManager.Config.Builder()
                     .withClientAuthenticationType(
-                        OpenId4VciManager.ClientAuthenticationType.None(VCI_CLIENT_ID)
+                        OpenId4VciManager.ClientAuthenticationType.AttestationBased(VCI_CLIENT_ID)
                     )
                     .withAuthFlowRedirectionURI(BuildConfig.ISSUE_AUTHORIZATION_DEEPLINK)
                     .withParUsage(OpenId4VciManager.Config.ParUsage.IF_SUPPORTED)
