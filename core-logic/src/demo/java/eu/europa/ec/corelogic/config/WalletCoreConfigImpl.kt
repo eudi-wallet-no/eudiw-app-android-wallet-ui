@@ -153,7 +153,7 @@ internal class WalletCoreConfigImpl(
                     configureDocumentStatusResolver {
                         configureTrust {
                             policy {
-                                default(TrustPolicy.Action.ENFORCE)
+                                default(TrustPolicy.Action.INFORM)
                             }
                         }
                     }
