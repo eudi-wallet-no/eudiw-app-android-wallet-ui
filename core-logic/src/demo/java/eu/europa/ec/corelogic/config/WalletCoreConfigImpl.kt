@@ -137,7 +137,7 @@ internal class WalletCoreConfigImpl(
 
                     configureIssuerTrust {
                         policy {
-                            default(TrustPolicy.Action.ENFORCE)
+                            default(TrustPolicy.Action.INFORM)
                             forContext(VerificationContext.PID, TrustPolicy.Action.ENFORCE)
                         }
                         requireSignedMetadata()
@@ -153,7 +153,7 @@ internal class WalletCoreConfigImpl(
                     configureDocumentStatusResolver {
                         configureTrust {
                             policy {
-                                default(TrustPolicy.Action.ENFORCE)
+                                default(TrustPolicy.Action.INFORM)
                             }
                         }
                     }
